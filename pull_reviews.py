@@ -1,5 +1,6 @@
 import asyncio
 import datetime
+import os
 import sqlite3
 from urllib.parse import urlencode
 
@@ -10,7 +11,10 @@ import aiohttp
 # and insert them into an SQLite database. It tracks which offset has been fetched so you can
 # resume from the last position if the script is interrupted.
 
-API_KEY = "gJSVqIZAIgdYBm1gYkNmrqUtavM"
+API_KEY = os.environ.get("APPTWEAK_API_KEY")
+if not API_KEY:
+    raise RuntimeError("APPTWEAK_API_KEY environment variable is required")
+
 DB_PATH = "reviews.db"
 
 # For now, just one Play Store app as requested. Additional apps can be added to this list.
