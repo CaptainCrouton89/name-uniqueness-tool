@@ -94,6 +94,8 @@ A web dashboard for analyzing and comparing the uniqueness of names based on fre
 
 No environment variables are required for basic functionality.
 
+`pull_reviews.py` requires `APPTWEAK_API_KEY`, your AppTweak API key.
+
 ## License
 
 This project is based on the Name Uniqueness Score Tool.
